@@ -75,6 +75,17 @@
             "spacing_bottom": 0
           }
         },
+        "ryviu_product_reviews_ryviu_total_6nt4eb": {
+          "type": "shopify://apps/ryviu-product-reviews/blocks/ryviu-total/807ad6ed-1a6a-4559-abea-ed062858d9da",
+          "settings": {
+            "layout_style": "product",
+            "alignment": "default",
+            "show_when_no_reviews": true,
+            "show_average_rating": false,
+            "use_translation_template": true,
+            "custom_template": "Rated {rating} \"Excellent\" | {count}+ Reviews"
+          }
+        },
         "4f95b592-8369-4ab0-b30d-24e463fb6890": {
           "type": "price",
           "settings": {
@@ -255,6 +266,7 @@
         "0e4ea696-4820-4c98-aaa6-806d41782a3d",
         "b87b5d94-d9c5-4d66-a99b-da56e65d25e9",
         "4e59f24a-8859-4579-a80a-d70e6f1bf66b",
+        "ryviu_product_reviews_ryviu_total_6nt4eb",
         "4f95b592-8369-4ab0-b30d-24e463fb6890",
         "bd3a641e-98d0-4da1-ab57-d5e4b0391995",
         "d98e243b-3682-495a-965a-1c7f7d460880",
@@ -361,6 +373,32 @@
         "mg_bottom_mobile": 0
       }
     },
+    "17975008913fdfe51b": {
+      "type": "apps",
+      "blocks": {
+        "ryviu_product_reviews_ryviu_widget_mpd7CP": {
+          "type": "shopify://apps/ryviu-product-reviews/blocks/ryviu-widget/807ad6ed-1a6a-4559-abea-ed062858d9da",
+          "settings": {
+            "layout": "",
+            "layout_tablet": "",
+            "layout_mobile": "",
+            "r_wapper_class": "",
+            "r_max_width": 1920,
+            "r_padding_block": 0,
+            "hide_when_no_reviews": false,
+            "one_col_on_mobile": false,
+            "hide_title_image_form": false,
+            "enable_schema": false
+          }
+        }
+      },
+      "block_order": [
+        "ryviu_product_reviews_ryviu_widget_mpd7CP"
+      ],
+      "settings": {
+        "include_margins": false
+      }
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "custom_css": [
@@ -414,32 +452,6 @@
         "border_layout_card": "full",
         "border_width_card": 5,
         "border_color_card": "#f0f1f4"
-      }
-    },
-    "17975008913fdfe51b": {
-      "type": "apps",
-      "blocks": {
-        "ryviu_product_reviews_ryviu_widget_mpd7CP": {
-          "type": "shopify://apps/ryviu-product-reviews/blocks/ryviu-widget/807ad6ed-1a6a-4559-abea-ed062858d9da",
-          "settings": {
-            "layout": "",
-            "layout_tablet": "",
-            "layout_mobile": "",
-            "r_wapper_class": "",
-            "r_max_width": 1920,
-            "r_padding_block": 0,
-            "hide_when_no_reviews": false,
-            "one_col_on_mobile": false,
-            "hide_title_image_form": false,
-            "enable_schema": false
-          }
-        }
-      },
-      "block_order": [
-        "ryviu_product_reviews_ryviu_widget_mpd7CP"
-      ],
-      "settings": {
-        "include_margins": false
       }
     }
   },
