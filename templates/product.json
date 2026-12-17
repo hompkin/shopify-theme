@@ -384,7 +384,7 @@
             "layout_mobile": "",
             "r_wapper_class": "",
             "r_max_width": 1920,
-            "r_padding_block": 0,
+            "r_padding_block": 50,
             "hide_when_no_reviews": false,
             "one_col_on_mobile": false,
             "hide_title_image_form": false,
@@ -395,6 +395,7 @@
       "block_order": [
         "ryviu_product_reviews_ryviu_widget_mpd7CP"
       ],
+      "custom_css": [],
       "settings": {
         "include_margins": false
       }
