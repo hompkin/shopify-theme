@@ -211,6 +211,19 @@
             "maximum_des_to_show": 300
           }
         },
+        "custom_customer_reviews": {
+          "type": "custom",
+          "settings": {
+            "open_tab_mobile": false,
+            "title": "Customer Reviews",
+            "type": "all",
+            "content": "",
+            "product_custom_source": "key_text",
+            "product_tab_key_metafield": "customer_reviews",
+            "enable_btn_show_more": false,
+            "maximum_des_to_show": 300
+          }
+        },
         "custom_mkLJDa": {
           "type": "custom",
           "settings": {
@@ -278,6 +291,7 @@
         "10093fcf-2053-47e9-bedb-841bb0d046fa",
         "bd066b80-c8e3-4f3e-8280-b27fbf6e9423",
         "custom_84pYrk",
+        "custom_customer_reviews",
         "custom_mkLJDa",
         "3d9ea84d-5527-4bce-abe6-5debef3ec955",
         "b9d6eb19-10f4-41f8-bfdc-ea10e8b3182a",
@@ -373,33 +387,6 @@
         "mg_bottom_mobile": 0
       }
     },
-    "17975008913fdfe51b": {
-      "type": "apps",
-      "blocks": {
-        "ryviu_product_reviews_ryviu_widget_mpd7CP": {
-          "type": "shopify://apps/ryviu-product-reviews/blocks/ryviu-widget/807ad6ed-1a6a-4559-abea-ed062858d9da",
-          "settings": {
-            "layout": "",
-            "layout_tablet": "",
-            "layout_mobile": "",
-            "r_wapper_class": "",
-            "r_max_width": 1920,
-            "r_padding_block": 50,
-            "hide_when_no_reviews": false,
-            "one_col_on_mobile": false,
-            "hide_title_image_form": false,
-            "enable_schema": false
-          }
-        }
-      },
-      "block_order": [
-        "ryviu_product_reviews_ryviu_widget_mpd7CP"
-      ],
-      "custom_css": [],
-      "settings": {
-        "include_margins": false
-      }
-    },
     "product-recommendations": {
       "type": "product-recommendations",
       "custom_css": [
@@ -458,7 +445,6 @@
   },
   "order": [
     "main",
-    "17975008913fdfe51b",
     "product-recommendations"
   ]
 }

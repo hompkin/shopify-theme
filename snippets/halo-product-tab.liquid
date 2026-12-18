@@ -19,7 +19,7 @@
 		assign isVerticalSidebarMobile = 'sidebar-mobile'
 	endif
 -%}
-<product-tab class="productView-tab layout-{{ tab_layout }} halo-product-tab" data-vertical="{{ isVerticalSidebar }}" data-vertical-mobile="{{ isVerticalSidebarMobile }}">
+<product-tab data-product-review-tabs class="productView-tab layout-{{ tab_layout }} halo-product-tab" data-vertical="{{ isVerticalSidebar }}" data-vertical-mobile="{{ isVerticalSidebarMobile }}">
 	{%- if tab_layout == 'horizontal' or tab_layout == 'popup' -%}
 		<ul class="tabs tabs-horizontal list-unstyled disable-srollbar">
 			{%- for block in section.blocks -%}
@@ -57,7 +57,7 @@
 				-%}
 				{%- if has_tab and title != blank -%}
 					<li class="tab">
-			            <a class="tab-title{% if block.type == 'description' and tab_layout == 'horizontal' %} is-open{% endif %}" href="#tab-{{ block.settings.title | escape | handleize }}" style="--border-color: {{ border_color }}">
+			            <a {% if key == 'customer_reviews' %}data-review-tab-link{% endif %} class="tab-title{% if block.type == 'description' and tab_layout == 'horizontal' %} is-open{% endif %}" href="#tab-{{ block.settings.title | escape | handleize }}" style="--border-color: {{ border_color }}">
 			                {{ block.settings.title | escape }}
 			            </a>
 			        </li>
@@ -109,8 +109,8 @@
 					endif
 				endif
 
+				assign style_mobile = false
 				if block.type == 'description' or block.type == 'custom'
-					assign style_mobile = false
 					if block.settings.open_tab_mobile
 						assign style_mobile = 'show-mobile'
 					endif
@@ -120,13 +120,16 @@
 						assign style_mobile = 'sidebar-mobile'
 					endif
 				endif
+				if key == 'customer_reviews'
+					assign style_mobile = false
+				endif
 			-%}
 			{%- if has_tab and title != blank -%}
-				<div class="tab-content{% if block.type == 'description' %}{% if tab_layout == 'vertical' or tab_layout == 'horizontal' %} is-active{% endif %}{% endif %}" id="tab-{{ title | escape | handleize }}">
+				<div {% if key == 'customer_reviews' %}data-review-tab{% endif %} class="tab-content{% if block.type == 'description' %}{% if tab_layout == 'vertical' or tab_layout == 'horizontal' %} is-active{% endif %}{% endif %}" id="tab-{{ title | escape | handleize }}">
 
                   <div class="toggle-title{% if settings.product_page_layout == 'full_width_2' or template.suffix == 'template-full-width-2' %} title-content-full{% endif %}">
 		                <!-- 处理 Shipping Policy 隐藏-->
-                        <a id="{%- if key == "shipping_policy" -%}{{ "href-shipping-policy-id" }}{% elsif block.type == 'review' %}{{ "href-customer-reviews-id" }}{% endif %}" class="toggleLink{% if style_mobile %} {{ style_mobile }}{% endif %}{% if block.type == 'description' and tab_layout == 'vertical' %} is-open{% endif %}" data-collapsible href="#tab-{{ title | escape | handleize }}-mobile">
+                        <a id="{%- if key == "shipping_policy" -%}{{ "href-shipping-policy-id" }}{% elsif key == 'customer_reviews' %}{{ "href-customer-reviews-id" }}{% endif %}" class="toggleLink{% if style_mobile %} {{ style_mobile }}{% endif %}{% if block.type == 'description' and tab_layout == 'vertical' %} is-open{% endif %}" data-collapsible href="#tab-{{ title | escape | handleize }}-mobile">
                                 <span class="text">
     		                        {{ title | escape }}
     		                    </span>
@@ -188,6 +191,7 @@
 	</div>
 </product-tab>
 <script src="{{ 'tabs.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-review-navigation.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'halo-faqs.js' | asset_url }}" defer="defer"></script>
 {% assign description_tab = section.blocks | where: 'type', 'description' %}
 {%- if description_tab == blank and tab_layout == 'horizontal' -%}

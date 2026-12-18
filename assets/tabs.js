@@ -12,7 +12,7 @@ class ProductTabs extends HTMLElement {
         this.isVerticalSidebarMobile = this.dataset.verticalMobile === 'sidebar-mobile'
 
         // 处理 delivery-time-previewing 中 Shipping Policy 的点击事件 by changelcai
-        document.getElementById("shipping_policy_id").addEventListener(
+        document.getElementById("shipping_policy_id")?.addEventListener(
             'click',
              function() {
                 let tab = document.querySelector('a.toggleLink.popup-mobile[href="#tab-shipping-policy-mobile"]');
@@ -20,13 +20,6 @@ class ProductTabs extends HTMLElement {
                     tab.click();
                 }
                // document.getElementById("href-customer-reviews-id").click();
-             }
-          );
-
-         document.getElementById("ryviu-widget-total-id")?.addEventListener(
-            'click',
-             function() {
-                document.getElementById("href-customer-reviews-id").click();
              }
           );
 
@@ -66,6 +59,7 @@ class ProductTabs extends HTMLElement {
         setTimeout(() => {
             if (window.innerWidth > 550) {
                 const $thisContent = document.getElementById('tab-description-mobile');
+                if (!$thisContent) return;
                 const tabHeight = $thisContent.offsetHeight;
                 const maxHeight = parseInt($thisContent.querySelector('.tab-showMore')?.dataset.desMax);
                 if (tabHeight < maxHeight) {
@@ -79,7 +73,7 @@ class ProductTabs extends HTMLElement {
         event.preventDefault();
         event.stopPropagation();
 
-        var $this = event.target,
+        var $this = event.currentTarget,
             id = $this.getAttribute('href').replace('#', ''),
             button_tab = document.querySelector('.an-horizontal-shaking');
 
