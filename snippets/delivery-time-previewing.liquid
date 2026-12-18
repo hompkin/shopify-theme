@@ -1,57 +1,42 @@
-<link href="{{ 'delivery-time-previewing.css' | asset_url }}" rel="stylesheet" type="text/css" media="all">
-<div>
-  <div class="productView-DeliveryTime" id="delivery_time_layout_id">
-    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+{%- liquid
+  assign product_tags = product.tags | join: ',' | downcase
+  assign delivery_config = shop.metaobjects.delivery_time['delivery-time-big'].config.value
+  if product_tags contains 'small-item' or product_tags contains 'air transport'
+    assign delivery_config = shop.metaobjects.delivery_time['delivery-time-small'].config.value
+  elsif product_tags contains 'express-item' or product_tags contains '2 weeks'
+    assign delivery_config = shop.metaobjects.delivery_time['delivery-time-express'].config.value
+  endif
+  assign country_options = shop.metaobjects.delivery_time['delivery-time-selector'].config.value.option_country
+  assign expedited = shop.metaobjects.delivery_time['expedited-shipping-service'].config.value
+-%}
+{{ 'delivery-time-previewing.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'delivery-time-previewing.js' | asset_url }}" defer="defer"></script>
+<delivery-time-preview class="delivery-time-container">
+  <script type="application/json" data-delivery-config>{{ delivery_config | json }}</script>
+  <div class="delivery-time-main" aria-live="polite" aria-atomic="true">
+    <svg class="delivery-time-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
       <path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/>
     </svg>
-    <span class="text" id="delivery_time_prefix_id"></span>
-    <span class="address_text" id="address_text_id"></span>
-    <svg
-      class="icon small"
-      id="sure_icon_id"
-      xmlns="http://www.w3.org/2000/svg"
-      id="Outline"
-      viewBox="0 0 24 24"
-      width="512"
-      height="512"
-    >
-      <path d="M12,0A12,12,0,1,0,24,12,12.013,12.013,0,0,0,12,0Zm0,22A10,10,0,1,1,22,12,10.011,10.011,0,0,1,12,22Z"/><path d="M12.717,5.063A4,4,0,0,0,8,9a1,1,0,0,0,2,0,2,2,0,0,1,2.371-1.967,2.024,2.024,0,0,1,1.6,1.595,2,2,0,0,1-1,2.125A3.954,3.954,0,0,0,11,14.257V15a1,1,0,0,0,2,0v-.743a1.982,1.982,0,0,1,.93-1.752,4,4,0,0,0-1.213-7.442Z"/><rect x="11" y="17" width="2" height="2" rx="1"/>
-    </svg>
-    <span class="text" id="delivery_time_id"></span>
-    <div class="vertical-line"> </div>
-        {%- assign title_3 = shop.metaobjects.delivery_time['expedited-shipping-service'].config.value.title_3 -%}
-    <span class="link" id="shipping_policy_id">{{ title_3 }}</span>
+    <span data-delivery-prefix>{{ delivery_config.prefix_title_unknown | default: 'Delivery time is' | escape }}</span>
+    <span class="delivery-time-address" data-delivery-address></span>
+    <span class="delivery-time-text--bold" data-delivery-time>{{ delivery_config.XXX | escape }}</span>
+    <span class="delivery-time-divider" aria-hidden="true"></span>
+    <a class="delivery-time-link" id="shipping_policy_id" href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">{{ expedited.title_3 | default: 'Shipping Policy' | escape }}</a>
   </div>
-  <div class="productView-DeliveryTimeUpdate" id="delivery-time-update-container">
-    <select id="country-select" class="select__select">
-      {%- assign options = shop.metaobjects.delivery_time['delivery-time-selector'].config.value.option_country -%}
-      {%- for value in options -%}
-        <option value="{{ value | escape }}">
-          {{ value | escape }}
-        </option>
+  <div class="delivery-time-update">
+    <label class="visually-hidden" for="delivery-country-{{ section.id }}-{{ product.id }}">Shipping country</label>
+    <select id="delivery-country-{{ section.id }}-{{ product.id }}" class="select__select" data-delivery-country>
+      {%- for country in country_options -%}
+        <option value="{{ country | escape }}">{{ country | escape }}</option>
       {%- endfor -%}
     </select>
-
-    <input
-      id="zipcode-input"
-      type="text"
-      autocomplete="off"
-      placeholder="Zip Code"
-      class="field__input"
-      v-model="zipCode"
-    >
-    <button
-      id="update-button"
-      disabled="disabled"
-      type="button"
-      class="button button-1"
-    >
-      <span>update</span>
-    </button>
+    <label class="visually-hidden" for="delivery-zipcode-{{ section.id }}-{{ product.id }}">Zip Code</label>
+    <input id="delivery-zipcode-{{ section.id }}-{{ product.id }}" class="field__input" type="text" autocomplete="postal-code" inputmode="numeric" placeholder="Zip Code" maxlength="10" data-delivery-zipcode>
+    <button type="button" class="delivery-time-update-button" disabled data-delivery-update>Update</button>
   </div>
-  <div class="productView-DeliveryTimeExpedited" id= "delivery-time-expedited-container">
-    {%- assign title_1 = shop.metaobjects.delivery_time['expedited-shipping-service'].config.value.title_1 -%}
-    {%- assign title_2 = shop.metaobjects.delivery_time['expedited-shipping-service'].config.value.title_2 -%}
-    <span class="text">{{ title_1 }}&nbsp</span> <span class="link" id="contact_us_id">{{ title_2 }}</span>
+  <div class="delivery-time-expedited">
+    <span>{{ expedited.title_1 | default: 'If you need expedited shipping service, please' | escape }}</span>
+    <a class="delivery-time-link" href="{{ routes.root_url }}pages/contact-us" data-delivery-contact>{{ expedited.title_2 | default: 'contact us' | escape }}</a>
   </div>
-</div>
+  <div>Please note that delivery may be delayed due to customs inspections or other circumstances beyond our control.</div>
+</delivery-time-preview>

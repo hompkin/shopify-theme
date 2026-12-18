@@ -1098,6 +1098,9 @@
                                         {% endunless %}
                                     {%- when 'quantity_selector' -%}
                                         {% unless has_product_combo %}
+                                            <div class="productView-moreItem productView-shipping" style="--spacing-top: 0px; --spacing-bottom: 20px">
+                                                {% render 'delivery-time-previewing', product: product %}
+                                            </div>
                                             {%- if check_show_qty == 'show_qty_1' -%}
                                                 <div class="productView-moreItem{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
                                                     style="--spacing-top: {{ spacing_top | append: 'px' }};
@@ -1272,21 +1275,20 @@
                                                 </div>
                                             {%- endif -%}
                                         {% endunless %}
-                                    <!-- 增加派送时长提示 by changelcai -->
-                                    <div class="productView-moreItem{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
-                                            style="--spacing-top: {{ spacing_top | append: 'px' }};
-                                            --spacing-bottom: {{ spacing_bottom | append: 'px' }}"
-                                        >
-                                            {% render 'delivery-time-previewing', block: block %}
-                                    </div>
                                     {%- when 'buy_buttons' -%}
                                         {% unless has_product_combo %}
+                                            {%- unless check_block_qty -%}
+                                                <div class="productView-moreItem productView-shipping" style="--spacing-top: 0px; --spacing-bottom: 20px">
+                                                    {% render 'delivery-time-previewing', product: product %}
+                                                </div>
+                                            {%- endunless -%}
                                             <div class="productView-moreItem"
                                                 style="--spacing-top: {{ spacing_top | append: 'px' }};
                                                 --spacing-bottom: {{ spacing_bottom | append: 'px' }}"
                                             >
                                                 {% render 'product-button',
                                                     block: block,
+                                                    align_product_actions: true,
                                                     product: product,
                                                     current_variant: current_variant,
                                                     check_show_share: check_show_share,
@@ -1611,30 +1613,6 @@
         load_script: true
     %}
 {%- endif -%}
-<!-- 插入派送时间布局 by changelcai -->
-<script src="{{ 'delivery-time-previewing.js' | asset_url }}" defer="defer"></script>
-<script>
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var deliveryConfig = {{ shop.metaobjects.delivery_time.delivery-time-big.config.value | json }};
-    {% assign productTag = product.tags | downcase %}
-    {% if productTag contains 'small-item' %}
-      deliveryConfig = {{ shop.metaobjects.delivery_time.delivery-time-small.config.value | json }};
-    {% elsif productTag contains 'express-item' %}
-      deliveryConfig = {{ shop.metaobjects.delivery_time.delivery-time-express.config.value | json }};
-    {% endif %}
-    var deliveryCountryConfig = {{ shop.metaobjects.delivery_time.delivery-time-selector.config.value | json }};
-    loadUserDeliveryTime(deliveryCountryConfig, deliveryConfig);
-    var buttonElement = document.getElementById("update-button");
-    if (buttonElement) {
-      buttonElement.addEventListener("click", function(){
-        onClickUpdate(deliveryCountryConfig, deliveryConfig);
-      });
-    }
-  });
-
-</script>
-
 <script src="{{ 'variants.js' | asset_url }}" defer="defer"></script>
 {%- if show_sticky_add_to_cart -%}
     <script src="{{ 'sticky-add-to-cart.js' | asset_url }}" defer="defer"></script>

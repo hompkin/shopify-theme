@@ -14,12 +14,15 @@ class ProductTabs extends HTMLElement {
         // 处理 delivery-time-previewing 中 Shipping Policy 的点击事件 by changelcai
         document.getElementById("shipping_policy_id")?.addEventListener(
             'click',
-             function() {
-                let tab = document.querySelector('a.toggleLink.popup-mobile[href="#tab-shipping-policy-mobile"]');
-                if(tab) {
+             function(event) {
+                const tab = window.innerWidth > 550
+                    ? document.querySelector('a.tab-title[href="#tab-shipping-policy"]')
+                    : document.querySelector('a.toggleLink[href="#tab-shipping-policy-mobile"]');
+                if (tab) {
+                    event.preventDefault();
                     tab.click();
+                    if (window.innerWidth > 550) tab.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-               // document.getElementById("href-customer-reviews-id").click();
              }
           );
 

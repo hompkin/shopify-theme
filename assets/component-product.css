@@ -4208,3 +4208,103 @@ step-indicator .product-form__label.soldout .pattern:before {
         fill: var(--product-wishlist-color-added);
     }
 }
+/* Keep the product purchase controls aligned as optional actions change. */
+.productView-buttons--aligned .pvGroup-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.productView-buttons--aligned .pvGroup-row > .productView-quantity:not(.hidden) {
+    flex: 0 0 110px;
+    margin: 0;
+}
+
+.productView-buttons--aligned .productView-quantity .quantity__container {
+    height: 48px;
+}
+
+.productView-buttons--aligned .productView-quantity input {
+    height: 48px;
+    min-height: 48px;
+}
+
+.productView-buttons--aligned .productView-groupTop {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.productView-buttons--aligned .productView-groupTop .productView-action {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+}
+
+.productView-buttons--aligned .productView-action .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 16px !important;
+}
+
+.productView-buttons--aligned .productView-groupTop .productView-wishlist,
+.productView-buttons--aligned .productView-groupTop .productView-share {
+    flex: 0 0 48px;
+    margin: 0;
+}
+
+.productView-buttons--aligned .productView-wishlist a,
+.productView-buttons--aligned .productView-share.style-2 .share-button__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    padding: 12px !important;
+    border: 1px solid var(--form-input-border);
+    border-radius: 0;
+    background: var(--form-input-bg);
+}
+
+.productView-buttons--aligned .productView-wishlist a .icon,
+.productView-buttons--aligned .productView-share.style-2 .share-button__button .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.productView-buttons--aligned .productView-share.style-2 .share-button__button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.productView-buttons--aligned .productView-groupBottom {
+    margin-top: 10px;
+}
+
+.productView-buttons--aligned .productView-payment shopify-accelerated-checkout {
+    --shopify-accelerated-checkout-button-block-size: 48px;
+    --shopify-accelerated-checkout-button-border-radius: 0;
+}
+
+@media (max-width: 550px) {
+    .productView-buttons--aligned .pvGroup-row {
+        flex-wrap: wrap;
+    }
+
+    .productView-buttons--aligned .pvGroup-row > .productView-quantity:not(.hidden) {
+        flex-basis: 100%;
+    }
+
+    .productView-buttons--aligned .productView-groupTop {
+        flex-basis: 100%;
+    }
+}

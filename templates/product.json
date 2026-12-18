@@ -118,7 +118,7 @@
           "type": "quantity_selector",
           "settings": {
             "qty_style": "1",
-            "qty_layout": "1",
+            "qty_layout": "2",
             "spacing_top": 0,
             "spacing_bottom": 10
           }
@@ -143,13 +143,13 @@
             "show_dynamic_checkout": true,
             "show_gift_card_recipient": false,
             "atc_animation": "none",
-            "atc_color": "#ffffff",
-            "atc_border_color": "{{ shop.brand.colors.secondary[0].background }}",
-            "atc_bg_color": "{{ shop.brand.colors.secondary[0].background }}",
+            "atc_color": "#0d0d0d",
+            "atc_border_color": "#0d0d0d",
+            "atc_bg_color": "#ffffff",
             "atc_bg_color_gradient": "",
-            "atc_color_hover": "{{ shop.brand.colors.primary[0].background }}",
-            "atc_border_color_hover": "{{ shop.brand.colors.secondary[1].background }}",
-            "atc_bg_color_hover": "{{ shop.brand.colors.secondary[1].background }}",
+            "atc_color_hover": "#ffffff",
+            "atc_border_color_hover": "#0d0d0d",
+            "atc_bg_color_hover": "#0d0d0d",
             "atc_bg_color_gradient_hover": "",
             "bin_color": "#232323",
             "bin_border_color": "#acacac",
