@@ -4270,12 +4270,22 @@ step-indicator .product-form__label.soldout .pattern:before {
     border: 1px solid var(--form-input-border);
     border-radius: 0;
     background: var(--form-input-bg);
+    color: var(--form-input-color);
+    transition: color var(--duration-long) var(--button-transition-ease), background-color var(--duration-long) var(--button-transition-ease), border-color var(--duration-long) var(--button-transition-ease);
 }
 
 .productView-buttons--aligned .productView-wishlist a .icon,
 .productView-buttons--aligned .productView-share.style-2 .share-button__button .icon {
     width: 22px;
     height: 22px;
+    fill: currentColor;
+}
+
+.productView-buttons--aligned .productView-wishlist a:is(:hover, :focus-visible, .wishlist-added),
+.productView-buttons--aligned .productView-share.style-2 .share-button__button:is(:hover, :focus-visible) {
+    background: #0d0d0d;
+    border-color: #0d0d0d;
+    color: #fff;
 }
 
 .productView-buttons--aligned .productView-share.style-2 .share-button__button > span {

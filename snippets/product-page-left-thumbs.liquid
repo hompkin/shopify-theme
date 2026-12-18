@@ -1081,6 +1081,16 @@
                                         </div>
                                     {%- when 'perks' -%}
                                         {% unless has_product_combo %}
+                                            {%- liquid
+                                                assign has_visible_perks = settings.show_ask_an_expert
+                                                if show_size_chart and has_size_chart
+                                                    assign has_visible_perks = true
+                                                endif
+                                                if show_compare_color and is_color and compare_layout == '1'
+                                                    assign has_visible_perks = true
+                                                endif
+                                            -%}
+                                            {%- if has_visible_perks -%}
                                             <div class="productView-moreItem{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"
                                                 style="--spacing-top: {{ spacing_top | append: 'px' }};
                                                 --spacing-bottom: {{ spacing_bottom | append: 'px' }}"
@@ -1095,10 +1105,11 @@
                                                     compare_layout: compare_layout
                                                 %}
                                             </div>
+                                            {%- endif -%}
                                         {% endunless %}
                                     {%- when 'quantity_selector' -%}
                                         {% unless has_product_combo %}
-                                            <div class="productView-moreItem productView-shipping" style="--spacing-top: 0px; --spacing-bottom: 20px">
+                                            <div class="productView-moreItem productView-shipping" style="--spacing-top: 0px; --spacing-bottom: 16px">
                                                 {% render 'delivery-time-previewing', product: product %}
                                             </div>
                                             {%- if check_show_qty == 'show_qty_1' -%}
@@ -1278,7 +1289,7 @@
                                     {%- when 'buy_buttons' -%}
                                         {% unless has_product_combo %}
                                             {%- unless check_block_qty -%}
-                                                <div class="productView-moreItem productView-shipping" style="--spacing-top: 0px; --spacing-bottom: 20px">
+                                                <div class="productView-moreItem productView-shipping" style="--spacing-top: 0px; --spacing-bottom: 16px">
                                                     {% render 'delivery-time-previewing', product: product %}
                                                 </div>
                                             {%- endunless -%}
