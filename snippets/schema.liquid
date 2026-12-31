@@ -39,7 +39,8 @@
         },
         {%- assign review_rating = product.metafields.reviews.rating.value.rating | plus: 0 -%}
         {%- assign review_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
-        {%- if review_count > 0 and review_rating > 0 -%}
+        {%- capture review_notice -%}{% render 'review-notice', product: product %}{%- endcapture -%}
+        {%- if review_count > 0 and review_rating > 0 and review_notice == blank -%}
         "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": {{ review_rating | json }},

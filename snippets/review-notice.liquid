@@ -1,0 +1,11 @@
+{%- comment -%}
+  The unified feed is newest first. Automated publishing began on 2026-12-31 UTC.
+  Treat missing dates during the initial timestamp write as part of the new feed.
+{%- endcomment -%}
+{%- assign newest = product.metafields.custom.product_reviews.value | first -%}
+{%- if newest -%}
+  {%- assign inserted = newest.created_at | date: '%s' | plus: 0 -%}
+  {%- if newest.created_at == blank or inserted >= 1798675200 -%}
+    {{- 'review_notice.summary' | t -}}
+  {%- endif -%}
+{%- endif -%}

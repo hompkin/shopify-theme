@@ -10,7 +10,10 @@
   -webkit-mask: var(--hp-star) left center / 1em 1em repeat-x;
   mask: var(--hp-star) left center / 1em 1em repeat-x;
 }
+a.hp-rating small { flex-basis: 100%; font-size: 12px; }
 a.hp-rating {
+  flex-wrap: wrap;
+  row-gap: 0;
   display: inline-flex;
   vertical-align: middle;
   align-items: center;

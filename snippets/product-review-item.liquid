@@ -1,6 +1,5 @@
 {%- assign name = review.author | strip | default: 'Anonymous' -%}
 <article class="hp-entry" data-rating="{{ review.rating | plus: 0 }}" data-created="{{ review.created_at | escape }}">
-  {% if example_label %}<small>{{ example_label | escape }} · </small>{% endif %}
   <strong>{{ name | slice: 0 | escape }}***{{ name | slice: -1 | escape }}</strong>
   {% if review.created_at != blank %}<time datetime="{{ review.created_at | escape }}">{{ review.created_at | date: '%b %e, %Y' }}</time>{% endif %}
   {% render 'product-review-stars', rating: review.rating %}

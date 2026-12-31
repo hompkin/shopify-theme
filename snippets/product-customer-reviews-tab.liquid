@@ -1,21 +1,12 @@
+{%- assign reviews = product.metafields.custom.product_reviews.value -%}
+{%- assign score = product.metafields.reviews.rating.value.rating | plus: 0 -%}
 {{ 'product-reviews.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-reviews.js' | asset_url }}" defer></script>
-{%- assign examples = product.metafields.custom.product_review_examples.value -%}
-{%- for group in (1..2) -%}
-  {%- assign example_label = nil -%}
-  {%- if group == 1 -%}
-    {%- assign reviews = product.metafields.custom.product_reviews.value -%}
-    {%- assign score = product.metafields.reviews.rating.value.rating | plus: 0 -%}
-  {%- else -%}
-    {%- assign reviews = examples.items -%}
-    {%- if reviews == blank -%}{%- break -%}{%- endif -%}
-    {%- assign score = examples.rating -%}
-    {%- assign example_label = 'review_examples.label' | t -%}
-  {%- endif -%}
-<hompkin-reviews class="hp-reviews" {% if example_label %}data-examples{% else %}id="customer-reviews"{% endif %}>
-  {% if example_label %}
-    <h2>{{ 'review_examples.heading' | t }}</h2>
-    <p>{{ 'review_examples.disclosure' | t }}</p>
+<hompkin-reviews class="hp-reviews" id="customer-reviews">
+  {%- capture notice -%}{% render 'review-notice', product: product %}{%- endcapture -%}
+  {% if notice != blank %}
+    <h2>{{ 'review_notice.heading' | t }}</h2>
+    <p>{{ 'review_notice.details' | t }}</p>
   {% else %}
     <h2>Customer Reviews</h2>
   {% endif %}
@@ -80,7 +71,7 @@
     </div>
     <div data-list>
       {% for review in reviews limit: 10 %}
-        {% render 'product-review-item', review: review, example_label: example_label %}
+        {% render 'product-review-item', review: review %}
       {% endfor %}
     </div>
     {%- if reviews.size > 10 -%}
@@ -89,7 +80,7 @@
         {% for page_index in (0..last_page) %}
           {%- assign start = page_index | times: 50 | plus: 10 -%}
           {% for review in reviews offset: start limit: 50 %}
-            {% render 'product-review-item', review: review, example_label: example_label %}
+            {% render 'product-review-item', review: review %}
           {% endfor %}
         {% endfor %}
       </template>
@@ -104,4 +95,3 @@
     </dialog>
   {%- endif -%}
 </hompkin-reviews>
-{%- endfor -%}
