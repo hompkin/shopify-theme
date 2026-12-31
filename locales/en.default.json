@@ -8,6 +8,11 @@
  * ------------------------------------------------------------
  */
 {
+  "review_examples": {
+    "label": "Sample",
+    "heading": "Sample reviews",
+    "disclosure": "These fictional examples illustrate the review layout. They are excluded from the customer rating."
+  },
   "general": {
     "breadcrumb": {
       "home": "Home"
