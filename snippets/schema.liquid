@@ -37,19 +37,15 @@
             "@type": "Organization",
             "name": "{{ shop.name }}.com"
         },
-        {% assign ryviu = product.metafields.ryviu %}
-        {% if ryviu %}
-            {%- assign aggregateRating = ryviu.product_reviews_info | split: ";" -%}
-            {%- assign r_avg = aggregateRating[1] | plus: 0 -%}
-            {%- assign r_count = aggregateRating[0] | plus: 0 -%}
-            {%- if r_count > 0 -%}       
-                "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "{{ r_avg }}",
-                "reviewCount": "{{ r_count }}"
-                },
-            {%- endif -%}
-        {% endif %}
+        {%- assign review_rating = product.metafields.reviews.rating.value.rating | plus: 0 -%}
+        {%- assign review_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
+        {%- if review_count > 0 and review_rating > 0 -%}
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": {{ review_rating | json }},
+            "reviewCount": {{ review_count | json }}
+        },
+        {%- endif -%}
         "description": "{% if product.description != blank %}{{ product.description | strip_html | escape | strip_newlines }}{% else %}{{ product.metafields.global.description_tag | escape }}{% endif %}",
         {% assign image_urls = '' %}
         {% for image in product.images %}

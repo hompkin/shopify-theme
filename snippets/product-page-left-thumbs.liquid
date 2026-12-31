@@ -947,6 +947,10 @@
                                                 %}
                                             </div>
                                         {%- endif -%}
+                                    {%- when 'review_rating' -%}
+                                        <div {{ block.shopify_attributes }}>
+                                            {% render 'product-review-rating', product: product %}
+                                        </div>
                                     {%- when 'price' -%}
                                         {% assign fontsize_text = block.settings.fontsize_text %}
                                         <div class="productView-moreItem{% if settings.banner_animation == 'effect_fade_up' %} scroll-trigger animate--slide-in{% endif %}"

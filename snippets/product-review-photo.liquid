@@ -1,0 +1,9 @@
+{%- assign prefix = url | slice: 0, 24 -%}
+{%- if prefix == 'https://cdn.shopify.com/' -%}
+  {%- assign separator = '?' -%}
+  {%- if url contains '?' -%}{%- assign separator = '&' -%}{%- endif -%}
+  <button type="button" class="hp-photo" data-photo="{{ review_id | escape }}-{{ index }}"
+    {% unless cover %}data-url="{{ url | escape }}"{% endunless %} aria-label="View customer photo">
+    <img loading="lazy" src="{{ url | append: separator | append: 'width=240' | escape }}" width="120" height="120" alt="Customer photo">
+  </button>
+{%- endif -%}

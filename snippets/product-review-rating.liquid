@@ -1,0 +1,8 @@
+{%- assign score = product.metafields.reviews.rating.value.rating | plus: 0 -%}
+{%- assign count = product.metafields.reviews.rating_count.value | plus: 0 -%}
+{%- if count > 0 and score > 0 -%}
+  <a class="hp-rating" href="{% if card %}{{ product.url | escape }}{% endif %}#customer-reviews"{% unless card %} data-review-trigger{% endunless %}>
+    {% render 'product-review-stars', rating: score %}
+    <span>({{ count }} {% if count == 1 %}Review{% else %}Reviews{% endif %})</span>
+  </a>
+{%- endif -%}

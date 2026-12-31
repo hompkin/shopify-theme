@@ -1,0 +1,19 @@
+{%- assign name = review.author | strip | default: 'Anonymous' -%}
+<article class="hp-entry" data-rating="{{ review.rating | plus: 0 }}" data-created="{{ review.created_at | escape }}">
+  <strong>{{ name | slice: 0 | escape }}***{{ name | slice: -1 | escape }}</strong>
+  <time datetime="{{ review.created_at | escape }}">{{ review.created_at | date: '%b %e, %Y' }}</time>
+  {% render 'product-review-stars', rating: review.rating %}
+  <div class="hp-content">
+    <div>
+      {% if review.title != blank %}<strong>{{ review.title | escape }}</strong>{% endif %}
+      <p>{{ review.body | escape | newline_to_br }}</p>
+    </div>
+    {% if review.images.size > 0 %}
+      <div class="hp-pictures">
+        {% for url in review.images %}
+          {% render 'product-review-photo', url: url, review_id: review.id, index: forloop.index0 %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</article>

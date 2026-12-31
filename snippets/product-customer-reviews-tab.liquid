@@ -1,8 +1,91 @@
-<div class="lt-block-reviews">
-  <ryviu-widget
-    handle="{{ product.handle | escape }}"
-    product_id="{{ product.id }}"
-    title_product="{{ product.title | escape }}"
-    image_product="{{ product.featured_image | image_url: width: 100 | escape }}"
-  ></ryviu-widget>
-</div>
+{%- assign reviews = product.metafields.custom.product_reviews.value -%}
+{%- assign score = product.metafields.reviews.rating.value.rating | plus: 0 -%}
+{{ 'product-reviews.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-reviews.js' | asset_url }}" defer></script>
+<hompkin-reviews class="hp-reviews" id="customer-reviews">
+  <h2>Customer Reviews</h2>
+  {%- if reviews == blank -%}
+    <p>No reviews yet.</p>
+  {%- else -%}
+    {%- assign photo_count = 0 -%}
+    {%- capture covers -%}
+      {%- assign last_batch = reviews.size | minus: 1 | divided_by: 50 -%}
+      {% for batch in (0..last_batch) %}
+        {%- assign start = batch | times: 50 -%}
+        {% for review in reviews offset: start limit: 50 %}
+          {% if review.images.size > 0 %}
+            {%- assign photo_count = photo_count | plus: 1 -%}
+            {% if photo_count <= 5 %}
+              {% render 'product-review-photo', url: review.images.first, review_id: review.id, index: 0, cover: true %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    {%- endcapture -%}
+    <div class="hp-average">
+      <strong>{{ score }}</strong>
+      {% render 'product-review-stars', rating: score %}
+      <span>{{ reviews.size }} {% if reviews.size == 1 %}review{% else %}reviews{% endif %}</span>
+    </div>
+    <div class="hp-summary">
+      <div class="hp-distribution">
+        {% for stars in (1..5) reversed %}
+          {%- assign matches = reviews | where: 'rating', stars -%}
+          <button type="button" data-score="{{ stars }}" aria-label="Show {{ matches.size }} reviews with {{ stars }} stars"{% if matches.size == 0 %} disabled{% endif %}>
+            {{ stars }}<span class="hp-stars" style="--hp-fill:100%" aria-hidden="true"></span>
+            <span class="hp-meter"><span style="width:{{ matches.size | times: 100.0 | divided_by: reviews.size }}%"></span></span>
+            {{ matches.size }}
+          </button>
+        {% endfor %}
+      </div>
+      {%- if photo_count > 0 -%}
+        <div class="hp-wall">
+          <h3>Customer Photos</h3>
+          <div class="hp-covers">{{ covers }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="hp-tools">
+      <span role="status" data-range>Showing 1 - {{ reviews.size | at_most: 10 }} of {{ reviews.size }} reviews</span>
+      <select aria-label="Filter by" data-filter>
+        <option value="all">All({{ reviews.size }})</option>
+        {%- assign labels = 'Terrible,Poor,Average,Good,Excellent' | split: ',' -%}
+        {% for stars in (1..5) reversed %}
+          {%- assign matches = reviews | where: 'rating', stars -%}
+          {%- assign index = stars | minus: 1 -%}
+          {% if matches.size > 0 %}<option value="{{ stars }}">{{ labels[index] }}({{ matches.size }})</option>{% endif %}
+        {% endfor %}
+        {% if photo_count > 0 %}<option value="images">Images({{ photo_count }})</option>{% endif %}
+      </select>
+      <select aria-label="Sort by" data-sort>
+        <option value="latest">Latest</option>
+        <option value="oldest">Oldest</option>
+        <option value="images">Images</option>
+      </select>
+    </div>
+    <div data-list>
+      {% for review in reviews limit: 10 %}
+        {% render 'product-review-item', review: review %}
+      {% endfor %}
+    </div>
+    {%- if reviews.size > 10 -%}
+      <template data-rest>
+        {%- assign last_page = reviews.size | minus: 11 | divided_by: 50 -%}
+        {% for page_index in (0..last_page) %}
+          {%- assign start = page_index | times: 50 | plus: 10 -%}
+          {% for review in reviews offset: start limit: 50 %}
+            {% render 'product-review-item', review: review %}
+          {% endfor %}
+        {% endfor %}
+      </template>
+      <button class="hp-more" type="button" data-more>Load more</button>
+    {%- endif -%}
+    <dialog class="hp-viewer" aria-label="Customer photos">
+      <button type="button" data-close aria-label="Close photos">×</button>
+      <button type="button" data-step="-1" aria-label="Previous photo">‹</button>
+      <img data-full alt="Customer photo" width="1200" height="1000">
+      <button type="button" data-step="1" aria-label="Next photo">›</button>
+      <div aria-live="polite" data-caption></div>
+    </dialog>
+  {%- endif -%}
+</hompkin-reviews>
